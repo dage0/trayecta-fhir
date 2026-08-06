@@ -24,6 +24,13 @@
 
 export const REQUIRED_FIELDS = {
   Patient: ['resourceType', 'id', 'name', 'gender', 'birthDate'],
+  // `programado`/`asistio` (opcionales, no exigidos por REQUIRED_FIELDS) son
+  // una extensión propia del prototipo, no campos FHIR R4 estándar — un
+  // sistema real modelaría esto con Encounter.status (planned/arrived/
+  // cancelled/noshow) + Appointment. Se mantienen como booleanos simples
+  // porque trayecta-back (mcp-server) los consume así para calcular el
+  // componente O (señales objetivas) del SFD: atenciones no programadas y
+  // inasistencias.
   Encounter: ['resourceType', 'id', 'status', 'subject', 'class'],
   Condition: ['resourceType', 'id', 'subject', 'code', 'clinicalStatus'],
   Observation: ['resourceType', 'id', 'status', 'subject', 'code'],
@@ -49,6 +56,11 @@ export const REQUIRED_FIELDS = {
   // Respuesta de un seguimiento completado. `questionnaire` referencia el
   // instrumento (canonical), `item` las respuestas codificadas.
   QuestionnaireResponse: ['resourceType', 'id', 'status', 'subject', 'questionnaire', 'item'],
+  // Último perfil TEI declarado como fuera de alcance en checklist_fhir_pendiente.md
+  // (Prioridad 3) — se agrega la estructura mínima FHIR R4 (status, subject,
+  // intent), sin ningún código médico nuevo que verificar. TEI define un
+  // perfil real (CarePlanLE) con más campos que este subset no cubre.
+  CarePlan: ['resourceType', 'id', 'status', 'subject', 'intent'],
 };
 
 export function validateResource(resource) {

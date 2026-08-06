@@ -106,6 +106,17 @@ export function seedFhirStore({ reset = true } = {}) {
       whenHandedOver: `2026-0${Math.min(i, 7)}-01`,
     });
   }
+  // pac-003: atención de urgencia no programada tras el alta (señal objetiva
+  // O del SFD) — cierra el gap de checklist_fhir_pendiente.md sobre
+  // Encounter.programado/asistio.
+  createResource('Encounter', {
+    id: 'enc-003-urg', status: 'finished',
+    class: { system: 'http://terminology.hl7.org/CodeSystem/v3-ActCode', code: 'EMER', display: 'urgencia' },
+    subject: { reference: 'Patient/pac-003' },
+    reasonCode: [{ text: 'Consulta de urgencia por dolor post-quirúrgico' }],
+    programado: false,
+    asistio: true,
+  });
 
   createResource('Encounter', {
     id: 'enc-004', status: 'finished', class: { system: 'http://terminology.hl7.org/CodeSystem/v3-ActCode', code: 'IMP', display: 'hospitalización' },
@@ -129,6 +140,15 @@ export function seedFhirStore({ reset = true } = {}) {
       whenHandedOver: `2026-0${i}-15`,
     });
   }
+  // pac-004: inasistencia a control programado (señal objetiva O del SFD).
+  createResource('Encounter', {
+    id: 'enc-004-control', status: 'cancelled',
+    class: { system: 'http://terminology.hl7.org/CodeSystem/v3-ActCode', code: 'AMB', display: 'ambulatorio' },
+    subject: { reference: 'Patient/pac-004' },
+    reasonCode: [{ text: 'Control de glicemia programado' }],
+    programado: true,
+    asistio: false,
+  });
 
   // ── Instrumento estandarizado de seguimiento longitudinal ───────────────
   // Cierra el gap de Questionnaire de checklist_fhir_pendiente.md — antes

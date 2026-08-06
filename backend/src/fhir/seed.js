@@ -93,7 +93,19 @@ export function seedFhirStore({ reset = true } = {}) {
     subject: { reference: 'Patient/pac-003' },
     medicationCodeableConcept: { text: 'Paracetamol 500mg cada 8 horas por 10 días' },
     dosageInstruction: [{ text: 'Tomar con alimentos. Suspender si hay dolor abdominal.' }],
+    dispenseRequest: { numberOfRepeatsAllowed: 6 },
   });
+  // pac-003: adherencia alta — 6/6 retiros reales (MedicationDispense, cierra
+  // el gap de adherencia de checklist_fhir_pendiente.md).
+  for (let i = 1; i <= 6; i++) {
+    createResource('MedicationDispense', {
+      id: `mdisp-003-${i}`,
+      status: 'completed',
+      subject: { reference: 'Patient/pac-003' },
+      authorizingPrescription: [{ reference: 'MedicationRequest/medreq-003' }],
+      whenHandedOver: `2026-0${Math.min(i, 7)}-01`,
+    });
+  }
 
   createResource('Encounter', {
     id: 'enc-004', status: 'finished', class: { system: 'http://terminology.hl7.org/CodeSystem/v3-ActCode', code: 'IMP', display: 'hospitalización' },
@@ -105,6 +117,42 @@ export function seedFhirStore({ reset = true } = {}) {
     subject: { reference: 'Patient/pac-004' },
     medicationCodeableConcept: { text: 'Metformina 850mg dos veces al día' },
     dosageInstruction: [{ text: 'Con las comidas. Control de glicemia capilar diario.' }],
+    dispenseRequest: { numberOfRepeatsAllowed: 6 },
+  });
+  // pac-004: adherencia parcial — 3/6 retiros reales.
+  for (let i = 1; i <= 3; i++) {
+    createResource('MedicationDispense', {
+      id: `mdisp-004-${i}`,
+      status: 'completed',
+      subject: { reference: 'Patient/pac-004' },
+      authorizingPrescription: [{ reference: 'MedicationRequest/medreq-004' }],
+      whenHandedOver: `2026-0${i}-15`,
+    });
+  }
+
+  // ── Instrumento estandarizado de seguimiento longitudinal ───────────────
+  // Cierra el gap de Questionnaire de checklist_fhir_pendiente.md — antes
+  // vivía hardcodeado como fallback en el cliente HTTP de trayecta-back.
+  // `opciones` es una extensión propia del prototipo (no FHIR estándar) para
+  // el mapeo determinista texto libre → valor codificado; FHIR real usaría
+  // item.answerOption con valueCoding.
+  createResource('Questionnaire', {
+    id: 'q-avd-barthel-mini',
+    status: 'active',
+    code: [{ code: 'AVD-BARTHEL-mini', display: 'AVD funcional (mini-Barthel)' }],
+    item: [
+      {
+        linkId: 'movilidad',
+        text: '¿Puedes caminar y valerte por ti mismo?',
+        type: 'choice',
+        scoresF: true,
+        opciones: [
+          { raw: ['no puedo', 'apenas', 'muy dificil'], value: 20 },
+          { raw: ['con ayuda', 'cuesta', 'me cuesta', 'dificultad'], value: 55 },
+          { raw: ['bien', 'sin problema', 'normal'], value: 90 },
+        ],
+      },
+    ],
   });
 
   return { patients: patients.length };

@@ -38,6 +38,17 @@ export const REQUIRED_FIELDS = {
   // final de conectar el motor de score externo (mcp-server, fuera de este
   // repo) es una decisión de Jose Daniel, no tomada aquí.
   ServiceRequest: ['resourceType', 'id', 'status', 'subject', 'priority'],
+  // Cierra el gap de adherencia de TRAYECTA (ver checklist_fhir_pendiente.md):
+  // retiro real de farmacia, referenciando la receta SNRE vía
+  // authorizingPrescription. Campos mínimos FHIR R4 (MedicationDispense).
+  MedicationDispense: ['resourceType', 'id', 'status', 'subject', 'authorizingPrescription', 'whenHandedOver'],
+  // Instrumento estandarizado de seguimiento (ej. AVD-BARTHEL-mini). Antes
+  // vivía hardcodeado en el cliente HTTP de trayecta-back como fallback;
+  // ahora es un recurso real consultable.
+  Questionnaire: ['resourceType', 'id', 'status', 'item'],
+  // Respuesta de un seguimiento completado. `questionnaire` referencia el
+  // instrumento (canonical), `item` las respuestas codificadas.
+  QuestionnaireResponse: ['resourceType', 'id', 'status', 'subject', 'questionnaire', 'item'],
 };
 
 export function validateResource(resource) {

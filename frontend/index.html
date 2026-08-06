@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Longevidad · Loop de las 3 líneas</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-title">Longevidad</span>
+    <span class="brand-sub">Prevención → Descompresión → Continuidad, un solo paciente FHIR</span>
+  </div>
+  <div class="stage-tracker" id="stageTracker">
+    <span class="stage" data-stage="prevencion">01 Prevención</span>
+    <span class="arrow">→</span>
+    <span class="stage" data-stage="descompresion">02 Descompresión</span>
+    <span class="arrow">→</span>
+    <span class="stage" data-stage="continuidad">03 Continuidad</span>
+  </div>
+  <div class="cost-badge" id="costBadge" title="Costo real acumulado de llamadas a Claude">
+    <span id="costCalls">0</span> llamadas · $<span id="costUSD">0.000000</span>
+  </div>
+</header>
+
+<main class="layout">
+
+  <!-- ── Panel izquierdo: vista paciente (chat) ─────────────────────────── -->
+  <section class="panel panel-chat">
+    <div class="panel-head">
+      <h2>Vista paciente</h2>
+      <button id="btnReset" class="btn-ghost">Reiniciar demo</button>
+    </div>
+
+    <div class="chat-log" id="chatLog"></div>
+
+    <div id="actionRow" class="action-row" style="display:none;"></div>
+
+    <form id="chatForm" class="chat-form">
+      <input id="chatInput" type="text" autocomplete="off"
+             placeholder="Escribe como si fueras el paciente…" />
+      <button type="submit">Enviar</button>
+    </form>
+  </section>
+
+  <!-- ── Panel derecho: backstage FHIR ───────────────────────────────────── -->
+  <section class="panel panel-backstage">
+    <div class="panel-head">
+      <h2>Backstage — store FHIR en vivo</h2>
+      <span class="ws-dot" id="wsDot" title="Estado del WebSocket de eventos"></span>
+    </div>
+
+    <div class="resources" id="resources">
+      <div class="resource-col">
+        <h3>Patient</h3>
+        <div id="res-Patient" class="resource-card empty">— sin paciente aún —</div>
+      </div>
+      <div class="resource-col">
+        <h3>Condition</h3>
+        <div id="res-Condition" class="resource-card empty">—</div>
+      </div>
+      <div class="resource-col">
+        <h3>Encounter</h3>
+        <div id="res-Encounter" class="resource-card empty">—</div>
+      </div>
+      <div class="resource-col">
+        <h3>PractitionerRole</h3>
+        <div id="res-PractitionerRole" class="resource-card empty">—</div>
+      </div>
+      <div class="resource-col">
+        <h3>MedicationRequest <small>(SNRE)</small></h3>
+        <div id="res-MedicationRequest" class="resource-card empty">—</div>
+      </div>
+    </div>
+
+    <div class="events-head">Eventos del coordinador</div>
+    <div class="events-log" id="eventsLog"></div>
+  </section>
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

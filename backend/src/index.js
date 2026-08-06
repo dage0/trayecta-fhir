@@ -95,10 +95,20 @@ app.get('/fhir/:resourceType/:id', (req, res) => {
   res.type('application/fhir+json').json(resource);
 });
 
+// Filtro de búsqueda soportado: ?subject=Patient/xxx (o solo el id: ?subject=xxx).
+// Único parámetro implementado hoy — cualquier otro (?code=, ?date=, etc.) se
+// ignora, mismo comportamiento que antes. Cierra parcialmente el gap de
+// checklist_fhir_pendiente.md sobre búsqueda FHIR real.
 app.get('/fhir/:resourceType', (req, res) => {
+  const subjectParam = req.query.subject;
+  const subjectRef = subjectParam
+    ? (subjectParam.includes('/') ? subjectParam : `Patient/${subjectParam}`)
+    : null;
+  const predicate = subjectRef ? (r) => r.subject?.reference === subjectRef : undefined;
+
   res.type('application/fhir+json').json({
     resourceType: 'Bundle', type: 'searchset',
-    entry: searchResources(req.params.resourceType).map(r => ({ resource: r })),
+    entry: searchResources(req.params.resourceType, predicate).map(r => ({ resource: r })),
   });
 });
 

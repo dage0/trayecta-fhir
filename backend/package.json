@@ -1,0 +1,19 @@
+{
+  "name": "trayecta-fhir-backend",
+  "version": "0.1.0",
+  "description": "FHIR Store de referencia para TRAYECTA — triage de lista de espera + seguimiento post-alta",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node --env-file=.env src/index.js",
+    "dev": "node --env-file=.env --watch src/index.js",
+    "seed": "node src/fhir/seed.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.39.0",
+    "cors": "^2.8.5",
+    "express": "^4.19.0",
+    "jsonwebtoken": "^9.0.2",
+    "ws": "^8.20.0"
+  }
+}

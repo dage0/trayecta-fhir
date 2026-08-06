@@ -32,6 +32,11 @@ export const REQUIRED_FIELDS = {
   // componente O (señales objetivas) del SFD: atenciones no programadas y
   // inasistencias.
   Encounter: ['resourceType', 'id', 'status', 'subject', 'class'],
+  // `severity` (opcional, no exigido) — CodeableConcept simplificado
+  // ({text: 'mild'|'moderate'|'severe'}) consumido por el motor de score
+  // externo (score-engine.service.ts, componente B). Antes ningún Condition
+  // sembrado lo traía, así que B daba siempre 0 en modo http — gap real
+  // encontrado corriendo el stack completo con Docker, cerrado ahora.
   Condition: ['resourceType', 'id', 'subject', 'code', 'clinicalStatus'],
   Observation: ['resourceType', 'id', 'status', 'subject', 'code'],
   MedicationRequest: ['resourceType', 'id', 'status', 'subject', 'medicationCodeableConcept'],

@@ -39,6 +39,7 @@ export function seedFhirStore({ reset = true } = {}) {
     id: 'cond-001', subject: { reference: 'Patient/pac-001' },
     code: { text: 'Sospecha de descompensación cardíaca' },
     clinicalStatus: { text: 'active' },
+    severity: { text: 'moderate' },
   });
 
   createResource('Encounter', {
@@ -50,6 +51,7 @@ export function seedFhirStore({ reset = true } = {}) {
     id: 'cond-002', subject: { reference: 'Patient/pac-002' },
     code: { text: 'Dolor articular crónico, estable' },
     clinicalStatus: { text: 'active' },
+    severity: { text: 'mild' },
   });
 
   createResource('Encounter', {
@@ -61,6 +63,7 @@ export function seedFhirStore({ reset = true } = {}) {
     id: 'cond-005', subject: { reference: 'Patient/pac-005' },
     code: { text: 'Disminución de agudeza visual progresiva' },
     clinicalStatus: { text: 'active' },
+    severity: { text: 'moderate' },
   });
 
   // Ejemplo de conformidad con los perfiles TEI Observation para deterioro
@@ -87,6 +90,15 @@ export function seedFhirStore({ reset = true } = {}) {
     id: 'enc-003', status: 'finished', class: { system: 'http://terminology.hl7.org/CodeSystem/v3-ActCode', code: 'IMP', display: 'hospitalización' },
     subject: { reference: 'Patient/pac-003' },
     reasonCode: [{ text: 'Alta post cirugía de cadera' }],
+  });
+  // Antes pac-003 no tenía Condition — followups.schedule() no podía resolver
+  // conditionCode y el seguimiento nunca arrancaba para el paciente con más
+  // datos de adherencia sembrados. Gap encontrado corriendo el stack completo.
+  createResource('Condition', {
+    id: 'cond-003', subject: { reference: 'Patient/pac-003' },
+    code: { text: 'Post cirugía de cadera' },
+    clinicalStatus: { text: 'active' },
+    severity: { text: 'moderate' },
   });
   createResource('MedicationRequest', {
     id: 'medreq-003', status: 'active',
@@ -122,6 +134,12 @@ export function seedFhirStore({ reset = true } = {}) {
     id: 'enc-004', status: 'finished', class: { system: 'http://terminology.hl7.org/CodeSystem/v3-ActCode', code: 'IMP', display: 'hospitalización' },
     subject: { reference: 'Patient/pac-004' },
     reasonCode: [{ text: 'Alta post descompensación diabética' }],
+  });
+  createResource('Condition', {
+    id: 'cond-004', subject: { reference: 'Patient/pac-004' },
+    code: { text: 'Diabetes descompensada, post alta' },
+    clinicalStatus: { text: 'active' },
+    severity: { text: 'severe' },
   });
   createResource('MedicationRequest', {
     id: 'medreq-004', status: 'active',

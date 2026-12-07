@@ -1,5 +1,17 @@
 # trayecta-fhir
 
+> 🥈 **2.º lugar · Claude Impact Lab Longevidad** (Anthropic + Bendita IA, agosto 2026) · categoría *Descompresión* · equipo **CommandLiners**
+> Certificado verificable: https://longevidad.benditaia.cl/certificados/IL-2026-7L79NT
+
+**En 3 líneas:**
+1. Sigue a **un mismo paciente** por las tres líneas de la lista de espera: prevención → descompresión → continuidad.
+2. Usa **FHIR con perfiles reales del Minsal** (TEI, CL Core, SNRE) en vez de inventar una "ficha de paciente".
+3. Los agentes Claude **no inventan**: el nivel de urgencia se calcula en código y cada respuesta sobre medicamentos se ancla a un registro real y verificable.
+
+Parte del proyecto **Trayecta**, junto con [`trayecta-back`](https://github.com/JsCode7/trayecta-back) y [`trayecta-frontend`](https://github.com/PatricioBrasss/trayecta-frontend).
+
+---
+
 FHIR Store de referencia para TRAYECTA. Backend Express/ESM que modela recursos FHIR-lite (`Patient`, `Encounter`, `Condition`, `Observation`, `MedicationRequest`, `PractitionerRole`, `ServiceRequest`) en un store en memoria, con **conformidad real a los perfiles TEI/CL Core/SNRE de Minsal** y **las tres líneas clínicas conectadas en un solo loop** sobre el mismo paciente.
 
 ## Qué expone
